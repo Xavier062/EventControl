@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS clientes (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, email TEXT NOT NULL UNIQUE, telefone TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS equipamentos (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, codigo TEXT NOT NULL UNIQUE, categoria TEXT NOT NULL, estoque INTEGER NOT NULL CHECK(estoque>=0), diaria INTEGER NOT NULL CHECK(diaria>0));
+CREATE TABLE IF NOT EXISTS pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id), equipamento_id INTEGER NOT NULL REFERENCES equipamentos(id), quantidade INTEGER NOT NULL CHECK(quantidade>0), retirada TEXT NOT NULL, devolucao TEXT NOT NULL CHECK(devolucao>=retirada), local TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('Pendente','Confirmado','Finalizado','Cancelado')), total INTEGER NOT NULL CHECK(total>0));
+CREATE INDEX IF NOT EXISTS idx_reservas ON pedidos(equipamento_id, retirada, devolucao);

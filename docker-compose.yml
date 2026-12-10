@@ -1,0 +1,52 @@
+name: eventcontrol
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: eventcontrol-backend
+    environment:
+      DB_PATH: /var/lib/eventcontrol/eventcontrol.sqlite
+      CORS_ALLOWED_ORIGINS: "http://localhost:8080,http://127.0.0.1:8080"
+    ports:
+      - "8081:80"
+    volumes:
+      - backend-data:/var/lib/eventcontrol
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - "exit(@file_get_contents('http://127.0.0.1/health') === false ? 1 : 0);"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: eventcontrol-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Suítes automatizadas: `docker compose --profile testes run --rm unidade`
+  # (unidade + contrato, sem rede) e `... run --rm testes` (HTTP no container).
+  unidade:
+    image: php:8.3-cli
+    profiles: ["testes"]
+    volumes:
+      - ./backend:/app:ro
+    command: php /app/tests/unidade.php
+
+
+volumes:
+  backend-data:
