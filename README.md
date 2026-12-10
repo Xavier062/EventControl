@@ -1,43 +1,80 @@
-# EventControl — Gestão de locações
+# EventControl
 
-Projeto de Programação Web — Marcus Vinicius Silva Ataide Xavier.
+Sistema de gerenciamento de locação de equipamentos para eventos, desenvolvido para a disciplina de Programação Web do curso de Engenharia de Software da UNIALFA.
 
-Sistema acadêmico para cadastrar clientes, equipamentos e pedidos de locação. Adaptado do CRUD de pessoas fornecido pelo professor, mantendo PHP, SQLite, Apache, Docker e a separação entre frontend e backend.
+**Aluno:** Marcus Vinicius Silva Ataide Xavier
 
-## Executar no Windows
-1. Instale Docker Desktop e inicie o programa.
-2. Extraia o ZIP e abra a pasta EventControl no VS Code.
-3. Abra Terminal > Novo Terminal e execute `docker compose up --build -d`.
-4. Acesse http://localhost:8080. API: http://localhost:8081/health.
-5. Cadastre um cliente, um equipamento e depois um pedido.
-6. Para parar: `docker compose down`. O volume preserva os registros.
+## Sobre o projeto
 
-## Alterações
-- Interface responsiva azul-marinho, branco e laranja.
-- Banco SQLite novo com tabelas clientes, equipamentos e pedidos, chaves estrangeiras e códigos únicos. O motor SQLite original foi mantido; o esquema e arquivo do banco foram alterados.
-- Validação de e-mail, telefone, estoque, valores, datas e disponibilidade por período.
-- CRUD de clientes, equipamentos e pedidos, painel de resumo e cálculo de diárias (datas inclusivas).
-- Pedidos pendentes e confirmados reservam estoque; cancelados e finalizados não reservam. Cada pedido contém um equipamento e sua quantidade. Valores monetários são armazenados em centavos.
+O EventControl foi desenvolvido com o objetivo de facilitar o gerenciamento de equipamentos utilizados em eventos, como tendas, mesas, cadeiras, palcos e equipamentos de iluminação e sonorização.
 
-## Arquitetura
-`frontend/public` contém HTML, CSS e JavaScript. `backend/src` mantém o roteador, tratamento HTTP e composição de dependências do original, com novos Controller, Service, Repository e Validator de locação. `backend/database/schema.sql` define o banco. A API oferece GET/POST em /clientes, /equipamentos e /pedidos e GET/PUT/DELETE em cada recurso por ID.
+O sistema permite cadastrar clientes, controlar equipamentos disponíveis e registrar pedidos de locação, calculando o valor total de acordo com a quantidade e o período contratado.
 
-## Testes
-`docker compose --profile testes run --rm unidade` executa testes de validação. Teste manual: cadastre equipamento com estoque 5 e diária 100, cliente válido, pedido de 3 unidades por dois dias (R$ 600). Tente outro pedido de 3 unidades no mesmo período: deve ser rejeitado. Cancele o primeiro e tente novamente. Teste edição e exclusão; registros referenciados não podem ser excluídos.
+## Funcionalidades
 
-## Publicação no GitHub
-Crie um repositório vazio chamado EventControl. Na pasta extraída, execute:
+- Cadastro, edição e exclusão de clientes;
+- Cadastro, edição e exclusão de equipamentos;
+- Gerenciamento de pedidos de locação;
+- Controle de disponibilidade de equipamentos;
+- Cálculo automático do valor das locações;
+- Validação dos dados cadastrados;
+- Painel com resumo dos registros.
 
-```sh
-git init
-git add .
-git commit -m "Implementa EventControl a partir do projeto base"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/EventControl.git
-git push -u origin main
+## Tecnologias utilizadas
+
+- HTML;
+- CSS;
+- JavaScript;
+- PHP;
+- SQLite;
+- Apache;
+- Docker.
+
+## Banco de dados
+
+O banco de dados possui três tabelas principais:
+
+- **Clientes:** informações dos clientes cadastrados.
+- **Equipamentos:** informações dos produtos, quantidade em estoque e valor da diária.
+- **Pedidos:** informações das locações, relacionando clientes e equipamentos.
+
+## Validações
+
+O sistema verifica o preenchimento dos campos obrigatórios, formato de e-mail e telefone, quantidade de equipamentos, valores, datas de locação e disponibilidade em estoque.
+
+## Estrutura do projeto
+
+- `backend`: API, banco de dados, regras de negócio e validações.
+- `frontend`: interface e comunicação com a API.
+- `scripts`: script de verificação do funcionamento do sistema.
+- `docker-compose.yml`: configuração dos serviços.
+
+## Como executar
+
+Com o Docker instalado, execute o seguinte comando no diretório do projeto:
+
+```bash
+docker compose up --build -d
 ```
 
-Substitua SEU-USUARIO pelo seu usuário. Se necessário, configure nome e e-mail do Git. Autorize o acesso do professor ou use repositório público. Envie o link do repositório, não o endereço localhost. O GitHub armazena o código, não executa PHP automaticamente.
+Após a inicialização dos serviços, acesse:
 
-## Limitações
-Projeto acadêmico local, sem autenticação ou hospedagem pública. Não inserir dados pessoais reais em demonstrações. A suíte original de pessoas foi substituída por testes de validação do novo domínio.
+http://localhost:8080
+
+Para encerrar a execução:
+
+```bash
+docker compose down
+```
+
+## Testes
+
+Para executar os testes unitários de validação:
+
+```bash
+docker compose --profile testes run --rm unidade
+```
+
+## Considerações finais
+
+O projeto foi desenvolvido a partir da estrutura disponibilizada na disciplina, com alterações na interface, no banco de dados, nas regras de validação e nas funcionalidades de cadastro, adaptando o sistema para o gerenciamento de locações de equipamentos para eventos.
